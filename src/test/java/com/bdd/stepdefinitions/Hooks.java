@@ -3,6 +3,10 @@ package com.bdd.stepdefinitions;
 import io.cucumber.java.Before;
 import io.cucumber.java.After;
 public class Hooks {
+	@Before("@regression")
+	public void beforeSmokeScenario() {
+	    System.out.println("Before Smoke Scenario");
+	}
 	@Before
 	public void beforeScenrio() {
 		System.out.println("Before Hook: Starting the scenario");

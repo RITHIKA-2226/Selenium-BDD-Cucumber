@@ -8,7 +8,7 @@ import io.cucumber.testng.CucumberOptions;
     glue = "com.bdd.stepdefinitions",
     plugin = {"pretty", "html:target/cucumber-reports.html"},
     monochrome = true,
-    tags = "@smoke"
+    tags = "@regression"
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests {
