@@ -46,5 +46,18 @@ public class LoginSteps {
     public void validation_message_should_be_displayed() {
         System.out.println("Validation message displayed");
     }
+    
+    @When("the user enters {string} and {string}")
+    public void user_enters_credentials(String username, String password) {
+    	
+    		System.out.println("Username: "+username);
+    		System.out.println("Password: "+ password);
+    	
+    }
+    
+    @Then("the login result should be {string}")
+    public void verify_login_result(String result) {
+    		System.out.println("Expected Login Result: "+ result);
+    }
 
 }
