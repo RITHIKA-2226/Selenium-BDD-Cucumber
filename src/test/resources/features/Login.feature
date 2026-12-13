@@ -5,6 +5,7 @@ Feature: User Login
     When the user enters valid username and password
     And clicks the login button
     Then the user should navigate to the home page
+    
   @regression
   Scenario: Login with invalid password
     Given the user is on the login page
