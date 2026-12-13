@@ -2,13 +2,30 @@ package com.bdd.stepdefinitions;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.After;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import io.cucumber.java.Scenario;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 public class Hooks {
 	public static WebDriver driver;
 	@Before
 	public void setUp() {
-	    driver = new ChromeDriver();
+		// cross browser testing
+		
+		String browser = System.getProperty("browser", "chrome");
+		System.out.println("Selected Browser:"+browser);
+	    if (browser.equalsIgnoreCase("chrome")) {
+	        driver = new ChromeDriver();
+	    }
+	    else if (browser.equalsIgnoreCase("firefox")) {
+	        driver = new FirefoxDriver();
+	    }
+	    else {
+	        throw new IllegalArgumentException("Unsupported browser: " + browser);
+	    }
+
 	    driver.manage().window().maximize();
 	}
 	
@@ -49,9 +66,14 @@ public class Hooks {
 	}
 	
 	@After
-	public void afterScenario() {
+	public void afterScenario(Scenario scenario) {
 	    System.out.println("After Hook: Ending the scenario");
-
+	    // take screenshot
+	    if(scenario.isFailed() && driver != null) {
+	    		byte[] screenshot = ((TakesScreenshot) driver)
+	    				.getScreenshotAs(OutputType.BYTES);
+	    		scenario.attach(screenshot, "image/png","Failed scenrio screenshot");
+	    }
 	    if (driver != null) {
 	        driver.quit();
 	    }

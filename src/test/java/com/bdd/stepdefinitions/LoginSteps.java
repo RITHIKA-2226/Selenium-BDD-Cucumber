@@ -1,6 +1,8 @@
 package com.bdd.stepdefinitions;
 
+import org.testng.Assert;
 import com.bdd.pages.LoginPage;
+import com.bdd.pages.HomePage;
 import org.openqa.selenium.WebDriver;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -10,8 +12,9 @@ import io.cucumber.java.en.Then;
 public class LoginSteps {
 	
 	LoginPage loginPage;
-	
+	HomePage homePage;
 	WebDriver driver;
+	
 	
 	@Given("the user is on the login page")
 	public void user_is_on_the_login_page() {
@@ -22,13 +25,13 @@ public class LoginSteps {
 	
 	@When("the user enters valid username and password")
 	public void user_enters_valid_credentials() {
-		loginPage.enterUsername("tosmith");
+		loginPage.enterUsername("tomsmith");
 		loginPage.enterPassword("SuperSecretPassword!");
 	}
 
     @When("the user enters valid username and invalid password")
     public void user_enters_invalid_password() {
-        loginPage.enterUsername("tosmith");
+        loginPage.enterUsername("tomsmith");
         loginPage.enterPassword("wrong123");
     }
 
@@ -44,7 +47,9 @@ public class LoginSteps {
 
     @Then("the user should navigate to the home page")
     public void user_navigates_to_home_page() {
-        System.out.println("User navigated to the home page");
+    		homePage = new HomePage(driver);
+        boolean result = homePage.verifyHomePage();
+        Assert.assertTrue(result, "User did not navigate to secure area");
     }
 
     @Then("an error message should be displayed")
